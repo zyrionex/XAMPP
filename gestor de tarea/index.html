@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+  
+</head>
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="javascript:void(0)">
+        <i class="fas fa-tasks me-2"></i>
+        <span> zyrionex</span>
+      </a>
+      <div class="ms-auto d-flex gap-2">
+        <button class="btn btn-light" id="newTaskBtn">
+          <i class="fas fa-plus me-2"></i>Nueva Tarea
+        </button>
+        <button class="btn btn-success" id="newReservationBtn">
+          <i class="fas fa-utensils me-2"></i>Nueva Reserva
+        </button>
+        <a class="btn btn-outline-light" id="logoutBtn" href="../logout.php">
+          <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <div class="filter-bar d-flex justify-content-between align-items-center mb-4">
+      <div class="d-flex align-items-center">
+        <label class="me-2 text-secondary">Filtrar:</label>
+        <select class="form-select form-select-sm" id="filterSelect">
+          <option value="all">Todas las tareas</option>
+          <option value="pending">Pendientes</option>
+          <option value="completed">Completadas</option>
+        </select>
+      </div>
+      <div class="d-flex align-items-center">
+        <label class="me-2 text-secondary">Ordenar:</label>
+        <select class="form-select form-select-sm" id="sortSelect">
+          <option value="asc">Fecha: Más próxima</option>
+          <option value="desc">Fecha: Más lejana</option>
+        </select>
+      </div>
+    </div>
+
+    
+    <div class="row">
+      
+      <div class="col-lg-4 mb-4">
+        <h2 class="section-title">Tareas Pendientes</h2>
+        <div id="pendingTasksList">
+          
+          <div class="task-item task-normal p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input task-check" type="checkbox" id="task1">
+                <label class="form-check-label task-title" for="task1">
+                  Completar presentación para la reunión
+                </label>
+              </div>
+              <div class="task-actions">
+                <i class="fas fa-pencil action-icon me-2" data-task-id="1"></i>
+                <i class="fas fa-trash-alt action-icon text-danger" data-task-id="1"></i>
+              </div>
+            </div>
+            <div class="mt-2 d-flex align-items-center">
+              <span class="task-due-date me-2">
+                <i class="far fa-calendar-alt me-1"></i>15 Jun 2025
+              </span>
+              <span class="badge bg-primary badge-reminder">
+                <i class="far fa-clock me-1"></i>09:00
+              </span>
+            </div>
+          </div>
+
+          <div class="task-item task-due-soon p-3 bg-white mt-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input task-check" type="checkbox" id="task2">
+                <label class="form-check-label task-title" for="task2">
+                  Enviar informe mensual
+                </label>
+              </div>
+              <div class="task-actions">
+                <i class="fas fa-pencil action-icon me-2" data-task-id="2"></i>
+                <i class="fas fa-trash-alt action-icon text-danger" data-task-id="2"></i>
+              </div>
+            </div>
+            <div class="mt-2 d-flex align-items-center">
+              <span class="task-due-date me-2">
+                <i class="far fa-calendar-alt me-1"></i>11 Jun 2025
+              </span>
+              <span class="badge bg-primary badge-reminder">
+                <i class="far fa-clock me-1"></i>14:30
+              </span>
+            </div>
+          </div>
+
+          <div class="task-item task-overdue p-3 bg-white mt-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input task-check" type="checkbox" id="task3">
+                <label class="form-check-label task-title" for="task3">
+                  Llamar al cliente
+                </label>
+              </div>
+              <div class="task-actions">
+                <i class="fas fa-pencil action-icon me-2" data-task-id="3"></i>
+                <i class="fas fa-trash-alt action-icon text-danger" data-task-id="3"></i>
+              </div>
+            </div>
+            <div class="mt-2 d-flex align-items-center">
+              <span class="task-due-date me-2">
+                <i class="far fa-calendar-alt me-1"></i>10 Jun 2025
+              </span>
+              <span class="badge bg-primary badge-reminder">
+                <i class="far fa-clock me-1"></i>10:00
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-lg-4 mb-4">
+        <h2 class="section-title">Tareas Completadas</h2>
+        <div id="completedTasksList">
+          
+          <div class="task-item task-completed p-3 bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input task-check" type="checkbox" id="task4" checked>
+                <label class="form-check-label task-title" for="task4">
+                  Preparar agenda de reunión
+                </label>
+              </div>
+              <div class="task-actions">
+                <i class="fas fa-trash-alt action-icon text-danger" data-task-id="4"></i>
+              </div>
+            </div>
+            <div class="mt-2 d-flex align-items-center">
+              <span class="task-due-date me-2">
+                <i class="far fa-calendar-alt me-1"></i>08 Jun 2025
+              </span>
+              <span class="badge bg-primary badge-reminder">
+                <i class="far fa-clock me-1"></i>11:15
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+      <div class="col-lg-4 mb-4">
+        <h2 class="section-title">Reservas de Mesas</h2>
+        <div class="mb-3">
+          <select class="form-select form-select-sm" id="reservationFilter">
+            <option value="all">Todas las reservas</option>
+            <option value="upcoming">Próximas</option>
+            <option value="active">Activas ahora</option>
+            <option value="past">Pasadas</option>
+          </select>
+        </div>
+        <div id="reservationsList">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Nueva Tarea</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="taskForm">
+            <input type="hidden" id="taskId">
+            <div class="mb-3">
+              <label for="taskTitle" class="form-label">Título*</label>
+              <input type="text" class="form-control" id="taskTitle" required>
+              <div class="invalid-feedback">Por favor ingrese un título</div>
+            </div>
+            <div class="mb-3">
+              <label for="taskDescription" class="form-label">Descripción</label>
+              <textarea class="form-control" id="taskDescription" rows="3"></textarea>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="dueDate" class="form-label">Fecha de vencimiento*</label>
+                <input type="text" class="form-control" id="dueDate" placeholder="Seleccionar fecha" required>
+                <div class="invalid-feedback">Por favor seleccione una fecha futura</div>
+              </div>
+              <div class="col-md-6">
+                <label for="reminderTime" class="form-label">Hora de recordatorio*</label>
+                <input type="text" class="form-control" id="reminderTime" placeholder="Seleccionar hora" required>
+                <div class="invalid-feedback">Por favor seleccione una hora válida</div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="saveTaskBtn">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="reservationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reservationModalTitle">Nueva Reserva de Mesa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="reservationForm">
+            <input type="hidden" id="reservationId">
+            <div class="mb-3">
+              <label for="customerName" class="form-label">Nombre del Cliente*</label>
+              <input type="text" class="form-control" id="customerName" required>
+              <div class="invalid-feedback">Por favor ingrese el nombre del cliente</div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="reservationDate" class="form-label">Fecha*</label>
+                <input type="text" class="form-control" id="reservationDate" placeholder="Seleccionar fecha" required>
+                <div class="invalid-feedback">Por favor seleccione una fecha</div>
+              </div>
+              <div class="col-md-4">
+                <label for="reservationTime" class="form-label">Hora*</label>
+                <input type="text" class="form-control" id="reservationTime" placeholder="Seleccionar hora" required>
+                <div class="invalid-feedback">Por favor seleccione una hora</div>
+              </div>
+              <div class="col-md-4">
+                <label for="duration" class="form-label">Duración*</label>
+                <select class="form-select" id="duration" required>
+                  <option value="1">1 hora</option>
+                  <option value="2">2 horas</option>
+                  <option value="3" selected>3 horas</option>
+                  <option value="4">4 horas</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Seleccionar Mesa*</label>
+              <div id="tableGrid" class="table-grid">
+                
+              </div>
+              <div class="invalid-feedback d-block" id="tableError" style="display: none !important;">Por favor seleccione una mesa</div>
+            </div>
+            <div class="mb-3">
+              <label for="reservationNotes" class="form-label">Notas adicionales</label>
+              <textarea class="form-control" id="reservationNotes" rows="2" placeholder="Alergias, preferencias, ocasión especial..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-success" id="saveReservationBtn">Guardar Reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmar Eliminación</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Estás seguro que deseas eliminar esta tarea?</p>
+          <input type="hidden" id="deleteTaskId">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="deleteReservationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Cancelar Reserva</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Estás seguro que deseas cancelar esta reserva?</p>
+          <input type="hidden" id="deleteReservationId">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteReservationBtn">Sí, Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+<script src="database.js"></script>
+<script>
+  // Botón de cerrar sesión: si se requiere lógica adicional (limpieza local), puede añadirse aquí
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('logoutBtn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        try {
+          // Limpieza local no crítica
+          if (window.indexedDB) {
+            // No cerramos ni borramos DB aquí para evitar bloquear el hilo; el backend maneja sesión
+          }
+        } catch (e) {}
+      });
+    }
+  });
+</script>
+<script src="main.js"></script>
+</html>
+
+
